@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Abdelrhman &amp; Hadear · Engagement Invitation</title>
+  <meta name="theme-color" content="#641E32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <!-- Reusable floral sprig (referenced with <use>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="sprig" viewBox="0 0 200 40">
+        <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+          <path d="M10 20 H80 M120 20 H190"/>
+          <path d="M100 8 C108 14 108 26 100 32 C92 26 92 14 100 8Z" fill="currentColor" fill-opacity=".18"/>
+          <path d="M84 20 C90 12 94 12 96 20 C94 28 90 28 84 20Z"/>
+          <path d="M116 20 C110 12 106 12 104 20 C106 28 110 28 116 20Z"/>
+          <path d="M70 20 C64 14 58 14 54 20 C58 26 64 26 70 20Z"/>
+          <path d="M130 20 C136 14 142 14 146 20 C142 26 136 26 130 20Z"/>
+        </g>
+        <circle cx="100" cy="20" r="2.2" fill="currentColor"/>
+      </symbol>
+      <symbol id="corner" viewBox="0 0 100 100">
+        <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+          <path d="M4 96 V30 C4 14 14 4 30 4 H96"/>
+          <path d="M16 96 V34 C16 24 24 16 34 16 H96" opacity=".45"/>
+          <path d="M30 30 C42 30 50 38 50 50 C38 50 30 42 30 30Z" fill="currentColor" fill-opacity=".15"/>
+          <path d="M50 18 C56 22 58 28 56 34 C50 30 48 24 50 18Z"/>
+          <path d="M18 50 C22 56 28 58 34 56 C30 50 24 48 18 50Z"/>
+        </g>
+      </symbol>
+      <symbol id="pin" viewBox="0 0 48 64">
+        <path d="M24 3C12.5 3 4 11.6 4 22.4 4 37 24 61 24 61s20-24 20-38.6C44 11.6 35.5 3 24 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="24" cy="22" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="24" cy="22" r="2.4" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- ============ 1. OPENING ENVELOPE ============ -->
+  <section class="intro" id="intro">
+    <p class="intro-note">You have received an invitation</p>
+
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="letter">
+        <svg class="ico" aria-hidden="true"><use href="#sprig"/></svg>
+        <span class="letter-small">Engagement</span>
+        <span class="letter-names">Abdelrhman<br><i>&amp;</i><br>Hadear</span>
+      </div>
+      <div class="env-front"></div>
+      <div class="flap"></div>
+      <div class="seal" aria-hidden="true"><span>A<i>&amp;</i>H</span></div>
+    </div>
+
+    <button class="btn" id="openBtn" type="button">Open Your Invitation</button>
+  </section>
+
+  <!-- ============ MAIN INVITATION ============ -->
+  <main class="invite" id="invite" aria-hidden="true">
+
+    <!-- 2. Invitation -->
+    <section class="panel hero">
+      <div class="frame">
+        <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg>
+        <svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
+
+        <p class="lead">Together with our families</p>
+        <p class="lead sub">We invite you to celebrate our engagement</p>
+        <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
+        <h1 class="names">
+          <span class="n1">Abdelrhman</span>
+          <span class="amp">&amp;</span>
+          <span class="n2">Hadear</span>
+        </h1>
+        <svg class="sprig flip" aria-hidden="true"><use href="#sprig"/></svg>
+      </div>
+      <span class="scroll-hint" aria-hidden="true"></span>
+    </section>
+
+    <!-- 3. Date + countdown -->
+    <section class="panel date reveal">
+      <h2 class="title">Save the Date</h2>
+      <p class="fulldate">Sunday, December 27, 2026</p>
+      <div class="countdown" id="countdown" role="timer" aria-live="off">
+        <div class="cd"><b id="cd-days">00</b><span>Days</span></div>
+        <div class="cd"><b id="cd-hours">00</b><span>Hours</span></div>
+        <div class="cd"><b id="cd-mins">00</b><span>Minutes</span></div>
+        <div class="cd"><b id="cd-secs">00</b><span>Seconds</span></div>
+      </div>
+      <p class="cd-done" id="cdDone" hidden>Today is the day. We can’t wait to celebrate with you.</p>
+    </section>
+
+    <!-- 4. Location -->
+    <section class="panel place reveal">
+      <svg class="pin" aria-hidden="true"><use href="#pin"/></svg>
+      <h2 class="title">Join Us</h2>
+      <a class="btn" id="mapBtn" href="https://maps.app.goo.gl/TAqoHnMTnyZkeYKC8?g_st=aw" target="_blank" rel="noopener noreferrer">View Location</a>
+    </section>
+
+    <!-- 5. Closing -->
+    <section class="panel final reveal">
+      <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
+      <p class="closing">Your presence will make our day even more special.</p>
+      <p class="signoff">With love</p>
+      <p class="names small">Abdelrhman <i>&amp;</i> Hadear</p>
+    </section>
+  </main>
+
+  <!-- Background music: put your file at music/romantic.mp3 (see script.js CONFIG) -->
+  <audio id="bgMusic" loop preload="auto"></audio>
+  <button class="music-btn" id="musicBtn" type="button" aria-label="Pause music" title="Music">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="m-note"><path d="M9 18V6l10-2v12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="16" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span class="m-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="m-slash" aria-hidden="true"></span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
